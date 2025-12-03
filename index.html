@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ThumbGrab - YouTube Thumbnail Downloader</title>
+  <meta name="description" content="Free YouTube thumbnail downloader. Paste a video URL and download thumbnails in multiple sizes.">
+  <!-- PLACE ADSENSE: Paste your AdSense script below between these comments when approved -->
+  <!-- AdSense script start
+  <script data-ad-client="ca-pub-REPLACE_WITH_YOUR_ID" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+  AdSense script end -->
+  <style>
+    :root{font-family:Inter, system-ui, Arial; color:#111}
+    body{margin:0;padding:20px;background:#f7f8fb}
+    .wrap{max-width:980px;margin:0 auto}
+    header{display:flex;justify-content:space-between;align-items:center}
+    h1{font-size:20px;margin:0}
+    nav a{margin-left:12px;font-size:14px;color:#1f6feb;text-decoration:none}
+    .card{background:#fff;padding:16px;border-radius:10px;margin-top:16px;box-shadow:0 6px 18px rgba(10,10,20,0.06)}
+    input[type=text]{width:100%;padding:10px;border-radius:8px;border:1px solid #e5e7eb}
+    button{padding:10px 12px;border-radius:8px;border:0;cursor:pointer;background:#1f6feb;color:white}
+    .small{font-size:13px;color:#666}
+    .thumbs{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+    .thumb{background:#fafbff;padding:8px;border-radius:8px;width:200px}
+    .thumb img{width:100%;display:block;border-radius:6px}
+    .meta{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+    footer{margin-top:18px;font-size:13px;color:#555}
+    .ad-slot{margin:12px 0;padding:10px;border-radius:8px;background:#f2f6ff;text-align:center}
+    .download-link{display:inline-block;margin-top:6px;padding:6px 8px;background:#eef2ff;border-radius:6px;color:#1f6feb;text-decoration:none}
+    textarea{width:100%;min-height:120px;border-radius:8px;padding:8px;border:1px solid #e5e7eb}
+    .row{display:flex;gap:8px;align-items:center}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>ThumbGrab</h1>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#contact">Contact</a>
+        <a href="#about">About</a>
+        <a href="#sitemap">Sitemap</a>
+      </nav>
+    </header>
+
+    <section id="home" class="card">
+      <h2>Free YouTube Thumbnail Downloader</h2>
+      <div class="small">Paste a YouTube video URL or ID. No server. No cost.</div>
+
+      <div style="margin-top:12px">
+        <input id="video-url" type="text" placeholder="https://www.youtube.com/watch?v=VIDEO_ID or VIDEO_ID">
+      </div>
+      <div style="margin-top:12px" class="row">
+        <button id="get-thumbs">Get Thumbnails</button>
+        <button id="copy-link" style="background:#eef2ff;color:#1f6feb">Copy thumbnail link</button>
+      </div>
+
+      <div class="ad-slot" id="ad-top">Ad space. Replace with AdSense code after approval.</div>
+
+      <div id="thumbs" class="thumbs"></div>
+
+      <div class="ad-slot" id="ad-bottom">Ad space. Replace with AdSense code after approval.</div>
+
+      <div style="margin-top:12px" class="small">Supported thumbnails: maxresdefault, sddefault, hqdefault, mqdefault, default.</div>
+    </section>
+
+    <section id="privacy" class="card">
+      <h2>Privacy Policy</h2>
+      <div class="small">Site collects no personal data. All conversions run inside your browser.</div>
+      <div style="margin-top:8px">
+        <button id="download-privacy" style="background:#34a853">Download Privacy HTML</button>
+      </div>
+    </section>
+
+    <section id="contact" class="card">
+      <h2>Contact</h2>
+      <div class="small">Email: your-email@example.com (replace before publishing)</div>
+      <div style="margin-top:8px">
+        <button id="download-contact" style="background:#34a853">Download Contact HTML</button>
+      </div>
+    </section>
+
+    <section id="about" class="card">
+      <h2>About</h2>
+      <div class="small">ThumbGrab is a free, client-side YouTube thumbnail downloader. Built for speed and privacy.</div>
+      <div style="margin-top:8px">
+        <button id="download-about" style="background:#34a853">Download About HTML</button>
+      </div>
+    </section>
+
+    <section id="sitemap" class="card">
+      <h2>Sitemap</h2>
+      <div class="small">You can save this as sitemap.xml and upload to repo root.</div>
+      <textarea id="sitemap-xml"><?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://yourusername.github.io/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yourusername.github.io/privacy.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://yourusername.github.io/contact.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://yourusername.github.io/about.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+</urlset></textarea>
+      <div style="margin-top:8px">
+        <button id="download-sitemap" style="background:#34a853">Download sitemap.xml</button>
+      </div>
+    </section>
+
+    <footer>
+      <div class="small">Save this file as index.html and upload to a public GitHub repository named yourusername.github.io to go live.</div>
+    </footer>
+  </div>
+
+  <script>
+    function extractVideoId(input){
+      if(!input) return ''
+      // common YouTube URL patterns
+      const urlMatch = input.match(/[?&]v=([\w-]{11})/) || input.match(/youtu\.be\/([\w-]{11})/) || input.match(/youtube\.com\/embed\/([\w-]{11})/)
+      if(urlMatch) return urlMatch[1]
+      // maybe direct id
+      const idMatch = input.match(/^([\w-]{11})$/)
+      return idMatch ? idMatch[1] : ''
+    }
+
+    function makeThumbUrls(id){
+      return [
+        {label:'maxresdefault', url:`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`},
+        {label:'sddefault', url:`https://i.ytimg.com/vi/${id}/sddefault.jpg`},
+        {label:'hqdefault', url:`https://i.ytimg.com/vi/${id}/hqdefault.jpg`},
+        {label:'mqdefault', url:`https://i.ytimg.com/vi/${id}/mqdefault.jpg`},
+        {label:'default', url:`https://i.ytimg.com/vi/${id}/default.jpg`}
+      ]
+    }
+
+    const getBtn = document.getElementById('get-thumbs')
+    const input = document.getElementById('video-url')
+    const thumbs = document.getElementById('thumbs')
+    const copyBtn = document.getElementById('copy-link')
+
+    getBtn.addEventListener('click', ()=>{
+      thumbs.innerHTML = ''
+      const id = extractVideoId(input.value.trim())
+      if(!id) return alert('Invalid YouTube URL or ID')
+      const list = makeThumbUrls(id)
+      list.forEach(item=>{
+        const box = document.createElement('div')
+        box.className = 'thumb'
+        const img = document.createElement('img')
+        img.src = item.url
+        img.alt = item.label
+        const meta = document.createElement('div')
+        meta.className = 'meta'
+        const lbl = document.createElement('div')
+        lbl.className = 'small'
+        lbl.textContent = item.label
+        const dl = document.createElement('a')
+        dl.href = item.url
+        dl.download = id + '-' + item.label + '.jpg'
+        dl.className = 'download-link'
+        dl.textContent = 'Download'
+        meta.appendChild(lbl)
+        meta.appendChild(dl)
+        box.appendChild(img)
+        box.appendChild(meta)
+        thumbs.appendChild(box)
+      })
+    })
+
+    copyBtn.addEventListener('click', ()=>{
+      const id = extractVideoId(input.value.trim())
+      if(!id) return alert('Invalid YouTube URL or ID')
+      const url = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`
+      navigator.clipboard.writeText(url).then(()=>{
+        copyBtn.textContent = 'Copied'
+        setTimeout(()=> copyBtn.textContent = 'Copy thumbnail link',1500)
+      })
+    })
+
+    // download helper functions to save separate pages and sitemap
+    function downloadFile(filename, content, mime){
+      const blob = new Blob([content], {type: mime || 'text/html'})
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = filename
+      document.body.appendChild(a)
+      a.click()
+      a.remove()
+      URL.revokeObjectURL(url)
+    }
+
+    document.getElementById('download-privacy').addEventListener('click', ()=>{
+      const content = `<!doctype html><html><head><meta charset="utf-8"><title>Privacy Policy</title></head><body><h1>Privacy Policy</h1><p>This site collects no personal data. All processing happens in your browser. We use third party services like Google AdSense which may collect anonymous usage data. Contact: your-email@example.com</p></body></html>`
+      downloadFile('privacy.html', content)
+    })
+
+    document.getElementById('download-contact').addEventListener('click', ()=>{
+      const content = `<!doctype html><html><head><meta charset="utf-8"><title>Contact</title></head><body><h1>Contact</h1><p>Email: your-email@example.com</p></body></html>`
+      downloadFile('contact.html', content)
+    })
+
+    document.getElementById('download-about').addEventListener('click', ()=>{
+      const content = `<!doctype html><html><head><meta charset="utf-8"><title>About</title></head><body><h1>About</h1><p>ThumbGrab is a free client-side tool to download YouTube thumbnails. No server. No tracking.</p></body></html>`
+      downloadFile('about.html', content)
+    })
+
+    document.getElementById('download-sitemap').addEventListener('click', ()=>{
+      const xml = document.getElementById('sitemap-xml').value
+      downloadFile('sitemap.xml', xml, 'application/xml')
+    })
+  </script>
+</body>
+</html>
